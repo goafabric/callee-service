@@ -78,6 +78,9 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-grpc-server")
 	implementation("io.grpc:grpc-servlet-jakarta")
 
+	implementation("org.springframework.boot:spring-boot-starter-grpc-client")
+	implementation("io.grpc:grpc-kotlin-stub")
+
 	//test
 	testImplementation("org.mockito.kotlin:mockito-kotlin")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
