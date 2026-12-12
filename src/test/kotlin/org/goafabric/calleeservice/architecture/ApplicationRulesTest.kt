@@ -12,7 +12,6 @@ import org.springframework.aot.hint.RuntimeHintsRegistrar
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.ImportRuntimeHints
-import kotlin.jvm.java
 
 @AnalyzeClasses(packagesOf = [Application::class], importOptions = [DoNotIncludeTests::class, ApplicationRulesTest.IgnoreCglib::class])
 class ApplicationRulesTest {
@@ -96,7 +95,8 @@ class ApplicationRulesTest {
 
             "kotlin..",
             "kotlinx..",
-            "org.jetbrains.annotations.."
+            "org.jetbrains.annotations..",
+            "io.grpc.."
         )
         .because("Only core and allowed libraries should be used to avoid unnecessary third-party dependencies")
 

@@ -25,6 +25,8 @@ plugins {
 
 	kotlin("jvm") version "2.3.20"
 	kotlin("plugin.spring") version "2.3.20"
+
+	id("com.google.protobuf") version "0.9.6"
 }
 
 repositories {
@@ -66,6 +68,15 @@ dependencies {
 	implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
     implementation("tools.jackson.module:jackson-module-kotlin")
 	testImplementation("com.tngtech.archunit:archunit-junit5")
+
+	//protobuf/grpc
+	implementation("com.google.protobuf:protobuf-java")
+	implementation("io.grpc:grpc-protobuf")
+	implementation("io.grpc:grpc-stub")
+	implementation("io.grpc:grpc-util")
+
+	implementation("org.springframework.boot:spring-boot-starter-grpc-server")
+	implementation("io.grpc:grpc-servlet-jakarta")
 
 	//test
 	testImplementation("org.mockito.kotlin:mockito-kotlin")
@@ -115,3 +126,13 @@ openApi {
 sonar { properties { property("sonar.exclusions", "**/ApplicationBaseRuntimeHints.*") } }
 
 kotlin.compilerOptions.freeCompilerArgs.add("-Xannotation-default-target=param-property")
+
+
+protobuf {
+	// versions of protoc and protoc-gen-grpc-java are aligned by the Spring Boot plugin
+	// with protobuf-java and grpc-util from the runtime classpath
+	plugins {
+		create("grpc") {
+		}
+	}
+}
