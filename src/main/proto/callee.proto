@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option java_package = "org.goafabric.proto";
+option java_multiple_files = true;
+
+service Callee {
+  rpc SayMyName (CalleeRequest) returns (CalleeReply) {}
+}
+
+message CalleeRequest {
+  string id = 1;
+  string name = 2;
+}
+
+message CalleeReply {
+  string id = 1;
+  string message = 2;
+}
